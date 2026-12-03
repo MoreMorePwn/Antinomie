@@ -70,9 +70,7 @@ on Debian 13 Minimal over the Tor route. Every view is the recorded run; no VM i
 
 Samples run in QEMU VMs on your own machine. A patched guest kernel observes
 and controls them, so no monitoring process, ptrace or injected library runs
-in the guest's userspace beside the sample. The observer is in the guest kernel:
-a sample with root can still look for it, and one that exploits the kernel can
-blind it.
+in the guest's userspace beside the sample.
 
 </td>
 <td width="33%" valign="top">
