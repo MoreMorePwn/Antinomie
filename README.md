@@ -95,7 +95,7 @@ bubblewrap sandbox. Tools and bases download only when you ask.
 **Triage and detections**
 
 Process tree, files, network and suspicious activity on an activity graph,
-mapped to ATT&CK and matched against YARA, Sigma, Suricata and abuse.ch
+mapped to MITRE ATT&CK® and matched against YARA, Sigma, Suricata and abuse.ch
 indicators.
 
 </td>
@@ -484,11 +484,25 @@ ThinkPad, ThinkSystem, Supermicro, AMI, Intel, AMD, Realtek, Broadcom, Samsung,
 Micron, SK hynix, Kingston, Crucial, Western Digital, Seagate, Toshiba, Tencent
 Cloud, Alibaba Cloud, DigitalOcean, Vultr, Hetzner, Linode, Amazon EC2, Google
 Compute Engine, Microsoft Azure, OVHcloud, Oracle Cloud, OpenStack, Ubuntu,
-Debian, Wireshark, Tor, VirusTotal and others) belong to their owners.
+Debian, Dahua, Wireshark, Tor, VirusTotal and others) belong to their owners.
 Antinomie uses them only to say which real machine or cloud instance a device
 profile imitates, or which provider the host runs on. It is not affiliated
 with, endorsed by, sponsored by or certified by any of them, and a name does not
 mean the vendor tested or supports the software.
+
+Linux® is the registered trademark of Linus Torvalds in the U.S. and other
+countries. MITRE ATT&CK® and ATT&CK® are registered trademarks of The MITRE
+Corporation. Dahua is a trademark of Zhejiang Dahua Technology Co., Ltd.
+Elastic, abuse.ch, MalwareBazaar, MalShare, QEMU, Ghidra and the other names of
+tools, rule sets and data sources in this document are trademarks of their
+respective owners. Naming them says which tool or source Antinomie works with;
+it does not imply endorsement.
+
+The Debian bases ("Debian 13 (GNOME)", "Debian 13 (Minimal)" and their arm64
+builds) are built from Debian 13 packages with an Antinomie-patched kernel.
+They are not official Debian images, and the Debian project does not make or
+endorse them. Debian is a registered trademark owned by Software in the Public
+Interest, Inc.
 
 A device profile is an independent imitation of the identity strings such a
 machine or instance reports: product and BIOS names, versions and dates, board

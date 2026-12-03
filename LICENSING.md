@@ -78,6 +78,17 @@ is also in the `vX.Y.Z` tag of this repository under `src/antinomie/core/`.
 Keeping the image catalog separate does not remove component-specific source
 distribution obligations.
 
+**Written offer for the Debian packages in the Debian bases.** A Debian base
+also contains Debian binary packages that Antinomie does not change; its
+`packages.tsv` names each one with its exact version and a snapshot.debian.org
+link to its source. For at least three years after we last distribute a base,
+anyone who received it may ask us for the complete corresponding source code of
+any of those packages (including the GPL-2.0 ones), and we will provide it on a
+medium customarily used for software interchange, or by download, for no more
+than the cost of providing it. Ask through the issue tracker,
+<https://github.com/MoreMorePwn/Antinomie/issues>, naming the base identity and
+the packages.
+
 Unnecessary reference mockups, copied branding and research artifacts stay out
 of the product repository; required
 notices and accurate technical dependency/provenance records stay in it.
