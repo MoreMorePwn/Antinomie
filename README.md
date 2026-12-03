@@ -30,10 +30,12 @@ the guest kernel, and investigate everything it did in one desktop app.
 
 <br>
 
-<img src="assets/screenshots/rotajakiro-walkthrough.gif" alt="A recorded run of the RotaJakiro Linux backdoor in Antinomie 0.8.3: Run History, the Triage summary with the RotaJakiro family candidate, four HIGH findings and the key findings, the indicators and the relationships graph (zoomed with its buttons), the process tree with the details of a systemctl process, the files list with one file's evidence, the network endpoints, the YARA match, and the Export report dialog" width="860">
+<img src="assets/screenshots/zerobot-walkthrough.gif" alt="A recorded run of a ZeroBot sample, an arm64 Linux botnet client packed with UPX, in Antinomie 0.9.0: Run History, the Triage summary with one HIGH, one MEDIUM and four LOW findings and the key findings, the details of a finding, the process tree of 460 processes, the suspicious activity table mapped to MITRE ATT&amp;CK, the process timeline, the INetSim record of its telnet scan of random addresses, the static YARA matches, and the strings filtered for UPX" width="860">
 
-<sub>A real recording: a RotaJakiro sample (SHA-256 <code>d1cdeea8…fd6d</code>) run as root
-on Debian 13 Minimal over the Tor route. Every view is the recorded run; no VM is running.</sub>
+<sub>A real recording: a ZeroBot sample (SHA-256 <code>8762c66f…c244</code>, an arm64 ELF packed with UPX)
+run for about a minute on the BusyBox camera base, which presents itself as a Raspberry Pi 5, with the
+built-in INetSim services answering. It forks 460 processes and probes random addresses on the telnet
+port. Every view is the recorded run; no VM is running.</sub>
 
 </div>
 

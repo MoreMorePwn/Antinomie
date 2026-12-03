@@ -452,13 +452,20 @@ screenshot whose UI changed.
 The README screenshots are captures of an X display.
 `assets/screenshots/getting-started.png` is the release build on an empty data
 directory (`antinomie --data-dir` pointing at a new folder) while the base
-catalog loads, at 1280×820. `assets/screenshots/rotajakiro-walkthrough.gif` walks a
-real recorded run (a RotaJakiro sample of the malware evaluation) on a
-1920×1080 X display: Run History, Triage (Summary with the relationships graph,
-Process, Files, Network, Detection) and the Export report dialog.
-It only opens views of the recording; it never starts a VM. It is recorded with
-ffmpeg's `x11grab`, sped up 1.75×, and encoded at 12 fps and 1280 px wide with a
-128-colour palette without dithering (about 4 MB).
+catalog loads, at 1280×820. `assets/screenshots/zerobot-walkthrough.gif` walks a
+real recorded run (an arm64 ZeroBot sample of the malware evaluation) on a
+1920×1080 X display: Run History, Triage (Summary and a finding's details, the
+process tree, the suspicious activity table and the process timeline, the INetSim
+network record) and the Static analysis YARA matches and strings filter.
+It only opens views of the recording; it never starts a VM. The app runs in real
+time in a bubblewrap sandbox with a throwaway home, `TZ=UTC` and the time zone
+setting on UTC. The pointer is a scripted, eased path (about 60 Hz) and the
+recording is made without the cursor: ffmpeg's `x11grab` with `-draw_mouse 0`,
+lossless. The cursor, the click ripple and the automatic zoom are added in post,
+from the logged pointer path. The GIF is 15 fps and 1280 px wide with one
+128-colour palette per scene, no dithering, and gifsicle's lossy pass (about
+8 MB, at most 9 MB). The zoom is kept to a few moves because every zoom frame
+changes all pixels and costs about 150 KB.
 
 Run the app with `HOME` and the XDG directories pointing at an empty throwaway
 home, so no path of your own appears in the frame.
