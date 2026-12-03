@@ -11,6 +11,7 @@ ones qemu-user wrote for the crash: ELFCLASS32, EM_ARM, CORE owner, pc in Thumb
 state (cpsr bit 5). qemu-user keeps no executable pages, so the program's own
 first page (its code) stands for the text mapping, with the stack page at sp.
 """
+import re
 import struct
 import sys
 
@@ -33,6 +34,20 @@ stack = next(
     for t, o, v, p, fs, ms, fl, al in phdrs
     if t == 1 and fs and v <= page < v + fs
 )
+# The stack page holds the shell's environment, which can carry secrets and
+# host paths: blank every NAME=value string (and anything naming /home/) so
+# only the program's own bytes are published.
+ENV = re.compile(rb'[A-Za-z_][A-Za-z0-9_]*=')
+stack = bytearray(stack)
+at = 0
+while at < len(stack):
+    end = stack.find(b'\0', at)
+    end = len(stack) if end < 0 else end
+    text_ = bytes(stack[at:end])
+    if ENV.match(text_) or b'/home/' in text_ or (end == len(stack) and text_.isascii()):
+        stack[at:end] = bytes(end - at)
+    at = end + 1
+stack = bytes(stack)
 text = binary[:0x1000]  # a static ARM executable loads at 0x10000 from file offset 0
 notes_at = 52 + 3 * 32
 text_at = (notes_at + len(note) + 0xfff) & ~0xfff

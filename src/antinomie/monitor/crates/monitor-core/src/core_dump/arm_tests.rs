@@ -45,6 +45,26 @@ fn a_real_thumb_crash_core_gives_registers_notes_and_memory() {
     assert_eq!(core.read_virtual(0x407f_f000, 1).unwrap(), [None]);
 }
 
+/// The fixture is published: its stack page (the last page, as
+/// `make-fixture.py` lays it out) must not carry the environment of the shell
+/// that made it (secrets, host paths), only the program's own bytes.
+#[test]
+fn the_published_core_fixture_holds_no_environment_strings() {
+    let data = std::fs::read(fixture_path()).unwrap();
+    let stack = &data[data.len() - 0x1000..];
+    for text in stack.split(|byte| *byte == 0) {
+        let text = String::from_utf8_lossy(text);
+        let named = text.split_once('=').is_some_and(|(name, _)| {
+            !name.is_empty() && name.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'_')
+        });
+        assert!(!named, "an environment string in the fixture's stack");
+        assert!(
+            !text.contains("/home/"),
+            "a host path in the fixture's stack"
+        );
+    }
+}
+
 #[test]
 fn the_pc_is_decoded_as_thumb_from_cpsr_and_other_addresses_by_their_low_bit() {
     let core = CoreDump::open(&fixture_path()).unwrap();
