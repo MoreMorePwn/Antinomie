@@ -130,6 +130,11 @@ See LICENSING.md, THIRD-PARTY-NOTICES.md and LICENSES/. Redistributors must
 provide corresponding source to binary recipients; retain the source revision
 and build instructions alongside the downloads.
 BUILD-INFO.json records the source revision, compiler, musl package and notices.
+
+Source code:
+    This release:  https://github.com/MoreMorePwn/Antinomie/tree/v$version
+    Guest bases:   https://huggingface.co/buckets/MoreMorePwn/antinomie-bases/tree/sources
+                   (and the written offer for Debian packages in LICENSING.md)
 TEXT
 mkdir -p "$OUT"
 archive="$OUT/$name-linux-x86_64.tar.gz"
