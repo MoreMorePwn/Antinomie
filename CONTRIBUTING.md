@@ -452,20 +452,26 @@ screenshot whose UI changed.
 The README screenshots are captures of an X display.
 `assets/screenshots/getting-started.png` is the release build on an empty data
 directory (`antinomie --data-dir` pointing at a new folder) while the base
-catalog loads, at 1280×820. `assets/screenshots/zerobot-walkthrough.gif` walks a
-real recorded run (an arm64 ZeroBot sample of the malware evaluation) on a
-1920×1080 X display: Run History, Triage (Summary and a finding's details, the
-process tree, the suspicious activity table and the process timeline, the INetSim
-network record) and the Static analysis YARA matches and strings filter.
-It only opens views of the recording; it never starts a VM. The app runs in real
+catalog loads, at 1280×820. `assets/screenshots/prometei-walkthrough.gif` walks a
+real recorded run (an x86-64 Prometei sample of the malware evaluation, run from
+the app's sample library on the Debian 13 Minimal base with the INetSim route) on a
+1920×1080 X display: Run History, then Triage: the Summary zoomed on the family line
+and the severity chips, a finding's details, the whole Summary scrolled with the
+bottom panel collapsed, the Detection YARA and Sigma matches, the suspicious
+activity table and the INetSim network record. The run is made first, in the same
+app and data folder, with the default YARA, Sigma and IDS packs installed; the VM is
+stopped before the recording, which only opens views of the run. (The run needs KVM
+and libguestfs, so that session binds the host root and replaces only `/home` with
+the throwaway home and the data folder, at the same paths.) The app runs in real
 time in a bubblewrap sandbox with a throwaway home, `TZ=UTC` and the time zone
 setting on UTC. The pointer is a scripted, eased path (about 60 Hz) and the
 recording is made without the cursor: ffmpeg's `x11grab` with `-draw_mouse 0`,
 lossless. The cursor, the click ripple and the automatic zoom are added in post,
 from the logged pointer path. The GIF is 15 fps and 1280 px wide with one
 128-colour palette per scene, no dithering, and gifsicle's lossy pass (about
-8 MB, at most 9 MB). The zoom is kept to a few moves because every zoom frame
-changes all pixels and costs about 150 KB.
+8.5 MB, at most 9 MB). The zoom is kept to a few moves because every zoom frame
+changes all pixels and costs about 150 KB, and the camera is snapped to half
+pixels so a zoom that has settled holds still and costs almost nothing.
 
 Run the app with `HOME` and the XDG directories pointing at an empty throwaway
 home, so no path of your own appears in the frame.
