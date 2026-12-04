@@ -33,10 +33,7 @@ the guest kernel, and investigate everything it did in one desktop app.
 <img src="assets/screenshots/prometei-walkthrough.gif" alt="A recorded run of a Prometei sample, an x86-64 Linux botnet that installs itself as a systemd service, in Antinomie 0.9.0: Run History; the Triage summary naming Prometei as the family candidate, with six HIGH, one MEDIUM and 34 LOW findings, zoomed on the family line and the severity chips; the details of the systemd persistence finding; the whole summary scrolled through its key findings, indicators, relationships graph, activity timeline, MITRE ATT&amp;CK techniques and detection engines; the Detection tab with five YARA and four Sigma matches; the suspicious activity table mapped to MITRE ATT&amp;CK; and the INetSim record of its DNS lookups" width="860">
 
 <sub>A real recording: a Prometei sample (SHA-256 <code>0f7149c0…855a</code>, a static x86-64 ELF) run as root
-for about three minutes on the Debian 13 Minimal base, with the built-in INetSim services answering. It copies
-itself to <code>/usr/sbin/uplugplay</code>, installs and enables a systemd service, deletes its own file, looks up
-its own domain names and calls <code>/cgi-bin/p.cgi</code> on two addresses. Five YARA rules and four Sigma
-rules match. Every view is the recorded run; no VM is running.</sub>
+for about three minutes on the Debian 13 Minimal base, with the built-in INetSim services.</sub>
 
 </div>
 
